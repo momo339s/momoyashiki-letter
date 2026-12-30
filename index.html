@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171116">
+<title>もも屋敷｜秘密の鑑定書</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(ellipse at top,#49303a 0%,#211820 48%,#100d11 100%);
+ color:#eee4d8;
+ font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+}
+.page{
+ max-width:520px;
+ margin:auto;
+ padding:42px 22px 60px;
+ text-align:center;
+}
+.brand{
+ color:#c9a66c;
+ letter-spacing:7px;
+ font-size:14px;
+ margin-bottom:12px;
+}
+.line{
+ width:55px;
+ height:1px;
+ background:#b79560;
+ margin:22px auto;
+}
+h1{
+ font-size:27px;
+ font-weight:normal;
+ letter-spacing:5px;
+ color:#e4c995;
+ margin:28px 0 12px;
+}
+.intro{
+ font-size:13px;
+ line-height:2.2;
+ color:#c9b9b0;
+}
+.envelope-area{
+ margin:48px auto 28px;
+ perspective:900px;
+}
+.envelope{
+ position:relative;
+ width:280px;
+ height:185px;
+ max-width:100%;
+ margin:auto;
+ background:linear-gradient(145deg,#783d4c,#421e2c);
+ border:1px solid #b38b59;
+ box-shadow:0 18px 45px #0009;
+ cursor:pointer;
+}
+.envelope:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(32deg,transparent 49.5%,#9b6470 50%,transparent 50.5%),
+ linear-gradient(-32deg,transparent 49.5%,#8c5664 50%,transparent 50.5%);
+}
+.flap{
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ background:linear-gradient(145deg,#a66c75,#622f40);
+ clip-path:polygon(0 0,100% 0,50% 58%);
+ transform-origin:top;
+ transition:transform 1s ease;
+ z-index:3;
+}
+.seal{
+ position:absolute;
+ z-index:4;
+ top:48%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ background:radial-gradient(circle,#d8b777,#8e6535 75%);
+ color:#4a2630;
+ border:2px solid #e7ca91;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ box-shadow:0 3px 12px #160b0d;
+ transition:opacity .5s;
+}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+.envelope.open{cursor:default}
+.tap{
+ color:#d7b87e;
+ font-size:13px;
+ letter-spacing:2px;
+ margin-top:20px;
+}
+button{
+ border:1px solid #b9955d;
+ background:transparent;
+ color:#e3c78e;
+ padding:13px 28px;
+ font-family:inherit;
+ letter-spacing:2px;
+ font-size:14px;
+ cursor:pointer;
+}
+button:active{background:#553744}
+#letter{
+ display:none;
+ text-align:left;
+ margin-top:35px;
+ padding:28px 22px;
+ background:linear-gradient(145deg,#f1e7d5,#d9c8ad);
+ color:#382b2a;
+ box-shadow:0 12px 40px #0008;
+}
+#letter h2{
+ text-align:center;
+ font-size:20px;
+ font-weight:normal;
+ letter-spacing:3px;
+ color:#76503e;
+}
+#letter h3{
+ font-size:16px;
+ font-weight:normal;
+ color:#805c43;
+ border-bottom:1px solid #bda78c;
+ padding-bottom:9px;
+ margin-top:28px;
+}
+#letter p{
+ font-size:14px;
+ line-height:2.2;
+}
+.signature{
+ text-align:right;
+ color:#79583e;
+ margin-top:28px;
+}
+.note{
+ margin-top:30px;
+ color:#a99a91;
+ font-size:11px;
+ line-height:2;
+}
+.footer{
+ margin-top:45px;
+ color:#a58a6a;
+ font-size:11px;
+ letter-spacing:3px;
+}
+@media(max-width:360px){
+ .page{padding:32px 16px}
+ h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+ <div class="brand">MOMO YASHIKI</div>
+ <div class="line"></div>
+ <h1>秘密の鑑定書</h1>
+ <p class="intro">
+ あなたのために用意された<br>
+ ももからの特別な手紙です。<br>
+ 心を落ち着けて、お開きください。
+ </p>
+
+ <div class="envelope-area">
+  <div class="envelope" id="envelope"
+       role="button" tabindex="0"
+       aria-label="封筒を開く">
+   <div class="flap"></div>
+   <div class="seal">M</div>
+  </div>
+  <div class="tap" id="tapText">封筒をタップして開く</div>
+ </div>
+
+ <button id="openButton" onclick="openLetter()">
+ 手紙を開く
+ </button>
+
+ <section id="letter">
+  <h2>あなたへの鑑定結果</h2>
+  <p>大切なあなたへ</p>
+  <p>
+   鑑定を受けてくれて、ありがとう。<br>
+   ここからは、ももがあなたの心に寄り添いながら、
+   一緒に読み解いていくね。
+  </p>
+
+  <h3>一、今のあなたへのメッセージ</h3>
+  <p>
+   あなたは今、自分の気持ちと向き合う大切な時期に
+   いるのかもしれないね。焦らず、自分の心の声を
+   丁寧に聞いてあげてください。
+  </p>
+
+  <h3>二、タロットからのメッセージ</h3>
+  <p>
+   ここにタロットカードの結果と、カードから読み取った
+   メッセージを記載します。
+  </p>
+
+  <h3>三、ももから最後の言葉</h3>
+  <p>
+   誰かの気持ちを大切にするのと同じくらい、
+   自分自身の気持ちも大切にしてね。
+   あなたの歩む道を、ももは応援しています。
+  </p>
+
+  <div class="signature">もも屋敷　もも</div>
+ </section>
+
+ <p class="note">
+ ※こちらは表示確認用のサンプルです。<br>
+ 実際のお客様の鑑定結果ではありません。
+ </p>
+
+ <div class="footer">MOMO YASHIKI</div>
+</main>
+
+<script>
+function openLetter(){
+ const envelope=document.getElementById("envelope");
+ const letter=document.getElementById("letter");
+ const button=document.getElementById("openButton");
+ const tap=document.getElementById("tapText");
+
+ envelope.classList.add("open");
+ tap.textContent="あなたへの手紙";
+ button.style.display="none";
+
+ setTimeout(()=>{
+  letter.style.display="block";
+  letter.scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+ },700);
+}
+
+document.getElementById("envelope")
+ .addEventListener("click",openLetter);
+
+document.getElementById("envelope")
+ .addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.key===" "){
+   e.preventDefault();
+   openLetter();
+  }
+ });
+</script>
+</body>
+</html>
