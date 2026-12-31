@@ -64,19 +64,11 @@ label {
   margin-bottom: 9px;
 }
 
-input[type="date"] {
-  display: block;
-  width: 100%;
-  max-width: 260px;
-  padding: 9px 8px;
-  margin: 0 auto 18px;
-  background: #180f25;
-  border: 1px solid #a78bc5;
-  color: #fff;
-  font-size: 15px;
-  border-radius: 3px;
-  min-height: 40px;
-}
+<input type="text" id="birthday"
+       value="1990-01-01"
+       placeholder="例：1990-01-01"
+       inputmode="numeric"
+       maxlength="10">
 
 button {
   width: 100%;
@@ -272,8 +264,16 @@ a {
   font-size: 11px;
   margin-top: 40px;
   letter-spacing: 2px;
+
+/* 封筒を開いたときは手紙を手前に表示 */
+.envelope.open .letter-paper {
+  z-index: 5;
 }
-</style>
+
+.envelope.open .flap {
+  z-index: 1;
+}
+  </style>
 </head>
 
 <body>
