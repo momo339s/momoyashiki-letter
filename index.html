@@ -1,11 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あなたへの小さなお手紙｜もも屋敷</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -64,11 +68,19 @@ label {
   margin-bottom: 9px;
 }
 
-<input type="text" id="birthday"
-       value="1990-01-01"
-       placeholder="例：1990-01-01"
-       inputmode="numeric"
-       maxlength="10">
+input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  padding: 9px 8px;
+  margin: 0 auto 18px;
+  background: #180f25;
+  border: 1px solid #a78bc5;
+  color: #fff;
+  font-size: 15px;
+  border-radius: 3px;
+  min-height: 40px;
+}
 
 button {
   width: 100%;
@@ -84,9 +96,13 @@ button {
   box-shadow: 0 4px 15px #0005;
 }
 
-button:active { transform: scale(.98); }
+button:active {
+  transform: scale(.98);
+}
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 /* 封筒 */
 .letter-area {
@@ -98,15 +114,17 @@ button:active { transform: scale(.98); }
   position: relative;
   width: 250px;
   height: 165px;
-  margin: 25px auto 20px;
+  margin: 55px auto 20px;
   background: linear-gradient(145deg, #80609a, #50305f 55%, #382044);
   border: 1px solid #d8b875;
   box-shadow: 0 12px 30px #0008, inset 0 0 18px #c5a0dc33;
   cursor: pointer;
-  overflow: hidden;
-  transition: transform .5s;
+  overflow: visible;
+  perspective: 900px;
+  isolation: isolate;
 }
 
+/* 封筒の奥側 */
 .envelope::before {
   content: "";
   position: absolute;
@@ -114,8 +132,10 @@ button:active { transform: scale(.98); }
   background: #382044;
   clip-path: polygon(0 0, 100% 0, 50% 65%);
   z-index: 1;
+  pointer-events: none;
 }
 
+/* 封筒の手前側 */
 .envelope::after {
   content: "";
   position: absolute;
@@ -123,8 +143,10 @@ button:active { transform: scale(.98); }
   background: linear-gradient(145deg, #80609a, #50305f);
   clip-path: polygon(0 100%, 50% 48%, 100% 100%);
   z-index: 3;
+  pointer-events: none;
 }
 
+/* 封筒のフタ */
 .flap {
   position: absolute;
   top: 0;
@@ -133,11 +155,13 @@ button:active { transform: scale(.98); }
   height: 100%;
   background: linear-gradient(145deg, #a78bc5, #80609a 55%, #50305f);
   clip-path: polygon(0 0, 100% 0, 50% 60%);
-  transform-origin: top;
+  transform-origin: top center;
   transition: transform .7s ease;
+  backface-visibility: visible;
   z-index: 4;
 }
 
+/* 中の手紙 */
 .letter-paper {
   position: absolute;
   left: 15px;
@@ -146,13 +170,18 @@ button:active { transform: scale(.98); }
   height: 120px;
   background: linear-gradient(135deg, #fffaf0, #eadcf0);
   border: 1px solid #d8b875;
+  box-shadow: 0 5px 15px #0003;
   z-index: 2;
   opacity: 0;
   visibility: hidden;
   transform: translateY(20px);
-  transition: opacity .5s ease, transform .8s ease;
+  transition:
+    opacity .5s ease,
+    transform .8s ease,
+    visibility .5s;
 }
 
+/* 金色の封蝋 */
 .seal {
   position: absolute;
   top: 55px;
@@ -173,21 +202,29 @@ button:active { transform: scale(.98); }
   transition: opacity .4s;
 }
 
-.envelope.open .flap {
-  transform: rotateX(180deg);
+/* 開封時 */
+.envelope.open {
+  transform: translateY(5px);
 }
 
-.envelope.open .seal { opacity: 0; }
+/* フタを後ろに回す */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
 
+/* 封蝋を消す */
+.envelope.open .seal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 手紙を封筒より手前に出す */
 .envelope.open .letter-paper {
   opacity: 1;
   visibility: visible;
   transform: translateY(-85px);
-}
-
-.envelope.open {
-  overflow: visible;
-  transform: translateY(5px);
+  z-index: 6;
 }
 
 .tap {
@@ -264,16 +301,8 @@ a {
   font-size: 11px;
   margin-top: 40px;
   letter-spacing: 2px;
-
-/* 封筒を開いたときは手紙を手前に表示 */
-.envelope.open .letter-paper {
-  z-index: 5;
 }
-
-.envelope.open .flap {
-  z-index: 1;
-}
-  </style>
+</style>
 </head>
 
 <body>
@@ -293,6 +322,7 @@ a {
 
 <section class="panel" id="inputArea">
 <label for="birthday">あなたの生年月日</label>
+
 <input type="date" id="birthday" value="1990-01-01">
 
 <button type="button" onclick="receiveLetter()">
@@ -306,6 +336,7 @@ a {
 </section>
 
 <section id="envelopeArea" class="letter-area hidden">
+
 <p class="lead">
 あなたへの手紙が届きました。<br>
 封蝋をほどいて、開いてみてください。
@@ -322,10 +353,13 @@ a {
 <button type="button" onclick="openLetter()">
 手紙を開く
 </button>
+
 </section>
 
 <section id="resultArea" class="hidden">
+
 <div class="line"></div>
+
 <p class="lead">あなたの運命数は</p>
 <div class="number" id="number"></div>
 <p class="number-label">あなたを照らす数字</p>
@@ -334,14 +368,17 @@ a {
 <h3>あなたの本質</h3>
 <p id="nature"></p>
 </div>
+
 <div class="result">
 <h3>恋愛運</h3>
 <p id="love"></p>
 </div>
+
 <div class="result">
 <h3>仕事運</h3>
 <p id="work"></p>
 </div>
+
 <div class="result">
 <h3>これからの運気</h3>
 <p id="future"></p>
@@ -358,11 +395,13 @@ a {
 <h3 style="color:#d8b875;font-weight:normal;">
 もっと深く知りたいあなたへ
 </h3>
+
 <p class="lead">
 ここでお届けしたのは、ほんの小さなメッセージ。<br>
 あなたのお悩みや心の奥にある想いを、<br>
 さらに深く読み解く個別鑑定もご用意しています。
 </p>
+
 <a href="https://momoyashiki.stores.jp"
 target="_blank" rel="noopener noreferrer">
 <button type="button">もも屋敷の鑑定を見る</button>
@@ -373,10 +412,13 @@ target="_blank" rel="noopener noreferrer">
 ※こちらは生年月日をもとにした無料の簡易占いです。<br>
 個別鑑定とは内容が異なります。
 </p>
+
 </section>
 
 <div class="footer">― もも屋敷 ―</div>
+
 </main>
+
 <script>
 const readings = {
 1: {
@@ -478,6 +520,11 @@ function receiveLetter() {
   const today = new Date();
   today.setHours(23, 59, 59, 999);
 
+  if (isNaN(selectedDate.getTime())) {
+    alert("正しい生年月日を入力してください。");
+    return;
+  }
+
   if (selectedDate > today) {
     alert("未来の日付は入力できません。");
     return;
@@ -485,6 +532,11 @@ function receiveLetter() {
 
   const number = calculateNumber(birthday);
   const reading = readings[number];
+
+  if (!reading) {
+    alert("占い結果を読み込めませんでした。もう一度お試しください。");
+    return;
+  }
 
   document.getElementById("number").textContent = number;
   document.getElementById("nature").textContent = reading.nature;
