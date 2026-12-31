@@ -1,261 +1,578 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#160d12">
-<title>もも屋敷｜あなたへの小さなお手紙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたへの小さなお手紙｜もも屋敷</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
 
-*{box-sizing:border-box}
-body{
- margin:0;background:#180f25;color:#f5edf9;
- font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
- text-align:center;min-height:100vh;
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top, #39234d 0%, #180f25 65%);
+  color: #f5edf9;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  text-align: center;
+  min-height: 100vh;
 }
-main{max-width:520px;margin:auto;padding:35px 22px 55px}
-.brand{color:#d8b875;letter-spacing:5px;font-size:13px}
-.line{width:55px;height:1px;background:#a78bc5;margin:22px auto}
-h1{font-size:25px;font-weight:normal;letter-spacing:3px;line-height:1.8}
-.lead{font-size:14px;line-height:2.2;color:#d9c8e8}
-.panel{
- border:1px solid #a78bc5;background:#291b39;
- padding:27px 20px;margin-top:30px;
-}
-label{display:block;text-align:left;font-size:13px;color:#d8b875;margin-bottom:9px}
-input{
- width:100%;padding:14px 10px;background:#180f25;
- border:1px solid #a78bc5;color:#fff;font-size:17px;
- border-radius:3px;margin-bottom:18px;
-}
-button{
- width:100%;padding:16px 10px;border:1px solid #d7b46f;
- background:linear-gradient(120deg,#76518e,#c0a1d4,#8b6aa5);
- color:#fff;font-size:15px;letter-spacing:2px;
- font-family:inherit;margin-top:12px;cursor:pointer;
-}
-button:disabled{opacity:.5}
-.hidden{display:none!important}
-.envelope{
- margin:38px auto 20px;width:220px;height:145px;
- position:relative;background:#50305f;
- border:1px solid #d8b875;
- box-shadow:0 8px 28px #0008;cursor:pointer;
-}
-.envelope:before{
- content:"";position:absolute;top:0;left:0;
- border-left:109px solid transparent;
- border-right:109px solid transparent;
- border-top:80px solid #80609a;
-}
-.seal{
- position:absolute;top:57px;left:87px;width:46px;height:46px;
- border-radius:50%;background:#c6a05b;color:#382044;
- display:grid;place-items:center;font-size:23px;
- border:2px solid #f0d79c;z-index:2;
-}
-.tap{font-size:13px;color:#d7b46f;line-height:2}
-.result{
- text-align:left;border:1px solid #a78bc5;
- background:#291b39;padding:22px 19px;margin-top:18px;
-}
-.result h3{font-size:16px;font-weight:normal;color:#d9b875;letter-spacing:2px}
-.result p{font-size:14px;line-height:2.1;color:#eee0f5}
-.number{font-size:58px;color:#d8b36c;margin:8px}
-.cta{border:1px solid #b8955e;padding:24px 17px;margin-top:30px}
-.small{font-size:11px;color:#c2b2ce;line-height:1.9}
-a{color:inherit;text-decoration:none}
 
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 35px 22px 55px;
+}
+
+.brand {
+  color: #d8b875;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+.line {
+  width: 55px;
+  height: 1px;
+  background: #a78bc5;
+  margin: 22px auto;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  line-height: 1.8;
+}
+
+.lead {
+  font-size: 14px;
+  line-height: 2.2;
+  color: #d9c8e8;
+}
+
+.panel {
+  border: 1px solid #a78bc5;
+  background: rgba(41, 27, 57, 0.92);
+  padding: 27px 20px;
+  margin-top: 30px;
+  box-shadow: 0 8px 30px #0005;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  color: #d8b875;
+  margin-bottom: 9px;
+}
+
+input {
+  width: 100%;
+  padding: 14px 10px;
+  background: #180f25;
+  border: 1px solid #a78bc5;
+  color: #fff;
+  font-size: 17px;
+  border-radius: 3px;
+  margin-bottom: 18px;
+}
+
+button {
+  width: 100%;
+  padding: 16px 10px;
+  border: 1px solid #e5ca8c;
+  background: linear-gradient(
+    120deg,
+    #76518e,
+    #a98bc0,
+    #76518e
+  );
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 2px;
+  font-family: inherit;
+  margin-top: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px #0005;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 封筒エリア */
+.letter-area {
+  margin-top: 35px;
+  padding: 15px 0 5px;
+}
+
+.envelope {
+  position: relative;
+  width: 250px;
+  height: 165px;
+  margin: 25px auto 20px;
+  background: linear-gradient(
+    145deg,
+    #80609a,
+    #50305f 55%,
+    #382044
+  );
+  border: 1px solid #d8b875;
+  box-shadow:
+    0 12px 30px #0008,
+    inset 0 0 18px #c5a0dc33;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.5s;
+}
+
+/* 封筒の前面 */
+.envelope:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    transparent 49.5%,
+    #a78bc5 50%,
+    #50305f 51%
+  );
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 2;
+}
+
+/* 封筒のふた */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    145deg,
+    #a78bc5,
+    #80609a 55%,
+    #50305f
+  );
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform 0.7s ease;
+}
+
+/* 金色の封蝋 */
+.seal {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%,
+      #fff0bd,
+      #d8b875 40%,
+      #9b7136 85%);
+  color: #50305f;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: bold;
+  border: 2px solid #f6e3b0;
+  box-shadow:
+    0 3px 8px #0008,
+    inset 0 0 5px #fff8;
+  z-index: 4;
+  transition: opacity 0.4s;
+}
+
+/* 封筒の中の手紙 */
+.letter-paper {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 8px;
+  height: 120px;
+  background: linear-gradient(
+    135deg,
+    #fffaf0,
+    #eadcf0
+  );
+  border: 1px solid #d8b875;
+  z-index: 1;
+  transition: transform 0.8s ease;
+}
+
+/* 開封アニメーション */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.envelope.open .letter-paper {
+  transform: translateY(-85px);
+}
+
+.envelope.open {
+  overflow: visible;
+  transform: translateY(5px);
+}
+
+.tap {
+  font-size: 13px;
+  color: #d7b46f;
+  line-height: 2;
+}
+
+/* 鑑定結果 */
+.result {
+  text-align: left;
+  border: 1px solid #a78bc5;
+  background: #291b39;
+  padding: 22px 19px;
+  margin-top: 18px;
+  box-shadow: 0 5px 20px #0004;
+}
+
+.result h3 {
+  font-size: 16px;
+  font-weight: normal;
+  color: #d9b875;
+  letter-spacing: 2px;
+  margin-top: 0;
+}
+
+.result p {
+  font-size: 14px;
+  line-height: 2.1;
+  color: #eee0f5;
+}
+
+.number {
+  font-size: 58px;
+  color: #d8b36c;
+  margin: 8px;
+  text-align: center;
+}
+
+.number-label {
+  text-align: center;
+  color: #d9c8e8;
+  font-size: 13px;
+}
+
+.cta {
+  border: 1px solid #b8955e;
+  padding: 24px 17px;
+  margin-top: 30px;
+  background: #291b39;
+}
+
+.small {
+  font-size: 11px;
+  color: #c2b2ce;
+  line-height: 1.9;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  color: #e8d6f0;
+  font-size: 14px;
+  line-height: 2.2;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.footer {
+  color: #a78bc5;
+  font-size: 11px;
+  margin-top: 40px;
+  letter-spacing: 2px;
+}
 </style>
 </head>
+
 <body>
 <main>
-<div class="brand">MOMOYASHIKI</div>
-<div class="line"></div>
 
-<section id="entry">
-<h1>あなたの生まれた日が<br>教えてくれること</h1>
-<p class="lead">少しだけ、心の声に耳を傾けてみませんか。<br>生年月日から、あなたへのメッセージをお届けします。</p>
-<div class="panel">
-<label for="birth">あなたの生年月日</label>
-<input id="birth" type="date" min="1900-01-01">
-<button id="start">手紙を受け取る</button>
-<p class="small">入力した生年月日は、このページ内での占いにのみ使用します。保存・送信はしません。</p>
-</div>
-</section>
+  <div class="brand">MOMO YASHIKI</div>
+  <div class="line"></div>
 
-<section id="letter" class="hidden">
-<h1>あなたへの手紙が<br>届いています</h1>
-<p class="lead">封筒を開いて、あなたへのメッセージを受け取ってください。</p>
-<div class="envelope" id="open">
-<div class="seal">M</div>
-</div>
-<p class="tap">封筒をタップして開いてください</p>
-<button id="openButton">手紙を開く</button>
-</section>
+  <h1>あなたへの<br>小さなお手紙</h1>
 
-<section id="reading" class="hidden">
-<h1>あなたへのメッセージ</h1>
-<p class="lead">生年月日から導いた、あなたの数秘メッセージです。</p>
-<div class="result">
-<div style="text-align:center">
-<p class="small">あなたのライフパスナンバー</p>
-<div class="number" id="number"></div>
-<p id="numberName" style="color:#d8b36c"></p>
-</div>
-</div>
-<div id="details"></div>
-<div class="result">
-<h3>ももから、あなたへ</h3>
-<p id="closing"></p>
-</div>
-<div class="cta">
-<h3 style="color:#d8b875;font-weight:normal">もう少し深く知りたいあなたへ</h3>
-<p class="lead">心の奥にある想いや、これからの道を<br>ももと一緒に見つめてみませんか。</p>
-<a href="https://momoyashiki.stores.jp" target="_blank" rel="noopener">
-<button>もも屋敷の個別鑑定はこちら</button>
-</a>
-</div>
-<p class="small" style="margin-top:25px">※こちらは生年月日をもとにした無料の簡易占いです。<br>個別鑑定とは異なります。</p>
-</section>
+  <p class="lead">
+    生まれた日には、あなた自身もまだ気づいていない<br>
+    小さな秘密が隠されています。<br><br>
+    生年月日から、あなたへのメッセージを<br>
+    そっと読み解いてみましょう。
+  </p>
 
-<div class="line"></div>
-<div class="brand">もも屋敷</div>
+  <section class="panel" id="inputArea">
+    <label for="birthday">あなたの生年月日</label>
+    <input type="date" id="birthday">
+
+    <button type="button" onclick="receiveLetter()">
+      手紙を受け取る
+    </button>
+
+    <p class="small">
+      ※生年月日はこのページ内で計算するためだけに使用され、<br>
+      サーバーには送信・保存されません。
+    </p>
+  </section>
+
+  <section id="envelopeArea" class="letter-area hidden">
+    <p class="lead">
+      あなたへの手紙が届きました。<br>
+      封蝋をほどいて、開いてみてください。
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="letter-paper"></div>
+      <div class="flap"></div>
+      <div class="seal">M</div>
+    </div>
+
+    <p class="tap">封筒をタップして手紙を開く</p>
+
+    <button type="button" onclick="openLetter()">
+      手紙を開く
+    </button>
+  </section>
+
+  <section id="resultArea" class="hidden">
+
+    <div class="line"></div>
+
+    <p class="lead">あなたの運命数は</p>
+    <div class="number" id="number"></div>
+    <p class="number-label">あなたを照らす数字</p>
+
+    <div class="result">
+      <h3>あなたの本質</h3>
+      <p id="nature"></p>
+    </div>
+
+    <div class="result">
+      <h3>恋愛運</h3>
+      <p id="love"></p>
+    </div>
+
+    <div class="result">
+      <h3>仕事運</h3>
+      <p id="work"></p>
+    </div>
+
+    <div class="result">
+      <h3>これからの運気</h3>
+      <p id="future"></p>
+    </div>
+
+    <div class="message">
+      運命は、ただ待っているだけでは動かない。<br>
+      あなた自身の心の声を、どうか見失わないで。<br><br>
+      その扉の向こうを、もう少し深く視てみましょうか。<br><br>
+      ― もも
+    </div>
+
+    <div class="cta">
+      <h3 style="color:#d8b875;font-weight:normal;">
+        もっと深く知りたいあなたへ
+      </h3>
+
+      <p class="lead">
+        ここでお届けしたのは、ほんの小さなメッセージ。<br>
+        あなたのお悩みや心の奥にある想いを、<br>
+        さらに深く読み解く個別鑑定もご用意しています。
+      </p>
+
+      <a href="https://momoyashiki.stores.jp"
+         target="_blank"
+         rel="noopener noreferrer">
+        <button type="button">
+          もも屋敷の鑑定を見る
+        </button>
+      </a>
+    </div>
+
+    <p class="small" style="margin-top:22px;">
+      ※こちらは生年月日をもとにした無料の簡易占いです。<br>
+      個別鑑定とは内容が異なります。
+    </p>
+
+  </section>
+
+  <div class="footer">― もも屋敷 ―</div>
+
 </main>
 
 <script>
-const messages = {
-1:{
- name:"自分の道を切り開く人",
- essence:"あなたは、自分の意志で道を切り開く力を持つ人。人に合わせるより、自分で決めたときに本来の力が輝きます。ただし、何でも一人で背負わなくていいのです。",
- love:"恋愛では、相手に遠慮しすぎないこと。自分の気持ちを言葉にすることで、関係が動き始めます。",
- work:"新しいことに挑戦する力があります。誰かの正解を追うより、自分なりの目標を持つことが鍵です。",
- future:"今は、小さくても自分で決めることが大切。迷いながらでも一歩踏み出すことで、景色が変わっていきます。"
-},
-2:{
- name:"人の心に寄り添う人",
- essence:"あなたは、人の気持ちの変化に気づける繊細さを持っています。優しさは大きな魅力ですが、自分の心を後回しにしすぎないで。",
- love:"相手を思いやるあまり、本音を飲み込んでいませんか。あなたの望みも大切にしていいのです。",
- work:"協力や調整の場面で力を発揮します。焦らず信頼を積み重ねることが、次の扉につながります。",
- future:"誰かの期待に応えることだけが答えではありません。自分が安心できる場所を選んでください。"
-},
-3:{
- name:"喜びを広げる人",
- essence:"あなたには、場の空気を明るくし、思いを表現する力があります。楽しむことを忘れずに。ただし、心の寂しさまで笑顔で隠さないで。",
- love:"素直な言葉が恋愛運を動かします。駆け引きより、あなたらしい表現を大切に。",
- work:"発想力や伝える力が強みです。思いつきを形にするために、ひとつずつ仕上げましょう。",
- future:"心が弾む方向にヒントがあります。気になることを後回しにせず、小さく始めてみて。"
-},
-4:{
- name:"信頼を積み重ねる人",
- essence:"あなたは、地道な努力を続けられる人。目立たなくても、積み重ねたものは確かな力になります。自分に厳しくなりすぎないことも忘れずに。",
- love:"安心できる関係を大切にするあなた。相手に求めるだけでなく、望んでいることを丁寧に伝えて。",
- work:"計画性と責任感が強みです。急いで結果を求めず、土台を整えることが成果につながります。",
- future:"今は基礎を見直すとき。焦って大きく変えるより、不要なものをひとつ手放してみましょう。"
-},
-5:{
- name:"変化を味方にする人",
- essence:"あなたは、新しい世界に触れることで可能性が広がる人。自由を求める心を大切にしながら、続ける力も育てていきましょう。",
- love:"新鮮さや会話が関係を育てます。相手に合わせすぎず、心地よい距離を探して。",
- work:"変化への対応力が魅力です。興味を持ったことを学び、経験に変えると道が開けます。",
- future:"変化を怖がる必要はありません。ただし、勢いだけで決めず、自分が本当に望む方向を見極めて。"
-},
-6:{
- name:"愛と調和を育てる人",
- essence:"あなたは、大切な人を守りたいという思いが強い人。誰かを支える力がある一方で、自分自身も大切にされるべき存在です。",
- love:"尽くすことだけが愛ではありません。あなたも安心して甘えられる関係を選んでください。",
- work:"人を支える仕事や、丁寧さが求められる場面で力を発揮します。抱え込みすぎには注意を。",
- future:"まず自分の心を満たすこと。あなたが無理をしない選択も、周りを大切にすることにつながります。"
-},
-7:{
- name:"真実を見つめる探究者",
- essence:"あなたは、物事の奥にある意味を知りたい人。ひとりで考える時間が、あなたの感性を深めます。考えすぎて動けなくならないように。",
- love:"表面的な言葉より、心の通い合いを求めるあなた。相手を試すのではなく、気持ちを伝えてみて。",
- work:"専門性を磨くことが強みになります。自分の知識や経験を信じて、一歩ずつ形にしましょう。",
- future:"答えを急がなくて大丈夫。ただ、心の中だけで結論を出さず、現実の一歩を踏み出して。"
-},
-8:{
- name:"現実を動かす力を持つ人",
- essence:"あなたは、目標に向かって物事を動かす力を持っています。成果を求める気持ちと同じくらい、自分の心の豊かさも大切に。",
- love:"強さの裏にある弱さも見せていいのです。対等に向き合える相手との関係を育てて。",
- work:"責任ある役割や目標達成の場面で力を発揮します。結果だけでなく、過程も評価してください。",
- future:"欲しい未来を具体的に描いてみましょう。何を選び、何を手放すのか。その決断が流れを変えます。"
-},
-9:{
- name:"大きな優しさを持つ人",
- essence:"あなたは、人の痛みを想像できる広い心を持つ人。過去の出来事を抱え続けず、終わったものには区切りをつけることも必要です。",
- love:"相手を救おうとしすぎないで。お互いが自分らしくいられる関係を選びましょう。",
- work:"人の役に立つことに喜びを感じる人です。自分の力を安く扱わず、努力に見合う評価も求めてください。",
- future:"手放すことで、新しいものが入る余白が生まれます。過去ではなく、これからの自分を見つめて。"
-},
-11:{
- name:"直感とひらめきを持つ人",
- essence:"あなたは、言葉にならない空気や小さな変化を感じ取りやすい人。感じたことを大切にしながら、事実と想像を分けて考える冷静さも持って。",
- love:"相手の気持ちを想像だけで決めつけないこと。素直な対話が、本当のつながりを育てます。",
- work:"ひらめきや独自の視点が強みです。思いつきを具体的な計画に落とし込むと力になります。",
- future:"心が反応するものに目を向けて。ただし、不安に急かされず、落ち着いて選んでください。"
-},
-22:{
- name:"大きな夢を形にする人",
- essence:"あなたは、大きな理想を現実に近づける力を秘めています。責任を背負いすぎず、できることから形にしていきましょう。",
- love:"理想を求めるだけでなく、日々の小さな思いやりを大切に。二人で築ける関係があなたを支えます。",
- work:"構想を形にする力があります。大きな目標を小さな工程に分けることで、着実に進めます。",
- future:"未来を一度に変えようとしなくていいのです。今日できる一歩が、やがて大きな道になります。"
-},
-33:{
- name:"深い愛を広げる人",
- essence:"あなたは、人を受け入れる大きな心を持つ人。誰かのために頑張りすぎて、自分を置き去りにしないように。",
- love:"無理をして愛されようとしなくて大丈夫。あなた自身が満たされる関係を選んでください。",
- work:"人を励ましたり、支えたりすることが強みです。自分の限界を知ることも、長く力を発揮する秘訣です。",
- future:"優しさを向ける先に、自分自身も加えてください。あなたの人生を生きるのは、あなたです。"
-}
+const readings = {
+  1: {
+    nature: "あなたは、自分の道を切り開く力を持つ人。人に合わせることよりも、自分の信じた道を進むことで、本来の輝きが増していきます。",
+    love: "恋愛では、好きになった相手にまっすぐ向き合うタイプ。相手の反応ばかりを気にせず、自分の気持ちも大切にしてください。",
+    work: "自分で考え、行動できる環境で力を発揮します。新しいことに挑戦する姿勢が、次の可能性を引き寄せるでしょう。",
+    future: "これからは、自分の意思をはっきりさせることが鍵。迷いを手放したとき、新しい道が見えてきそうです。"
+  },
+  2: {
+    nature: "あなたは、人の気持ちを感じ取る繊細さと、周囲を包み込む優しさを持つ人。その優しさを、自分自身にも向けてあげてください。",
+    love: "相手を思いやる気持ちが強い一方で、我慢しすぎることも。あなたの本音を大切にできる関係を選びましょう。",
+    work: "協力し合う場面で能力を発揮します。人と人をつなぐ役割や、丁寧さが求められる仕事に縁がありそうです。",
+    future: "焦らず、心地よい人間関係を整える時期。小さな変化を大切にすると、流れが穏やかに変わっていきます。"
+  },
+  3: {
+    nature: "あなたは、楽しさや喜びを生み出す感性の持ち主。自分らしい表現を大切にすると、自然と人を惹きつけます。",
+    love: "明るく自然体でいることが恋愛運を高めます。無理に相手に合わせず、一緒に笑える関係を大切に。",
+    work: "発想力やコミュニケーション力が強み。好きなことや得意なことを形にすると、可能性が広がります。",
+    future: "新しい楽しみや出会いがきっかけになりそう。心が動くことを後回しにしないでください。"
+  },
+  4: {
+    nature: "あなたは、物事を着実に積み上げる力を持つ人。誠実さと責任感が、周囲からの信頼につながっています。",
+    love: "一度心を決めると一途なタイプ。言葉にしなくても伝わると思わず、気持ちを伝えることも忘れずに。",
+    work: "計画性と継続力があなたの武器。すぐに結果が出なくても、積み重ねた努力は確かな力になります。",
+    future: "足元を整えることが運気を安定させます。急がず、今できることを一つずつ進めていきましょう。"
+  },
+  5: {
+    nature: "あなたは、変化を恐れず新しい世界へ進む力を持つ人。自由な発想と行動力が、人生に彩りを与えます。",
+    love: "刺激や新鮮さを大切にするタイプ。束縛ではなく、お互いの自由を尊重できる関係が長続きの鍵です。",
+    work: "変化のある環境や、新しい経験が成長につながります。好奇心を行動に移すことで道が開けます。",
+    future: "いつもと違う選択に、小さなチャンスが隠れていそう。思い込みを外して周囲を見渡してみてください。"
+  },
+  6: {
+    nature: "あなたは、愛情深く、人を守ろうとする温かさを持つ人。誰かのために頑張れる反面、自分を後回しにしがちです。",
+    love: "安心できる関係を求めるタイプ。相手を大切にするのと同じくらい、自分も大切にされているかを見つめて。",
+    work: "人を支える仕事や、細やかな気配りが活きる場面で力を発揮します。あなたの誠実さは大きな財産です。",
+    future: "人との関係を見直すことで、心に余裕が生まれそう。抱え込みすぎず、頼ることも覚えてください。"
+  },
+  7: {
+    nature: "あなたは、物事の本質を深く見つめる探究心を持つ人。一人の時間の中で、自分だけの答えを見つけていきます。",
+    love: "心を開くまでに時間がかかるかもしれません。無理に急がず、信頼を育てられる相手との縁を大切に。",
+    work: "分析力や専門性を深めることで才能が輝きます。自分の得意分野を磨くことが未来につながります。",
+    future: "静かに自分を整えることが大切な時期。周囲の声に流されず、自分の直感にも耳を傾けて。"
+  },
+  8: {
+    nature: "あなたは、目標に向かって進む強さと、現実を動かす力を持つ人。自分の価値を低く見積もらないでください。",
+    love: "恋愛でも誠実さと信頼を大切にするタイプ。強がらず、弱さを見せられる関係が心を豊かにします。",
+    work: "責任ある立場や目標のある仕事で力を発揮します。努力を正当に評価してもらうことも大切です。",
+    future: "これまでの努力を形にする意識が運気を後押しします。遠慮せず、自分の望みを明確にしましょう。"
+  },
+  9: {
+    nature: "あなたは、広い心と豊かな感受性を持つ人。人の痛みに気づける優しさがありますが、すべてを背負う必要はありません。",
+    love: "相手を深く理解しようとするタイプ。自分ばかりが与える関係になっていないか、ときどき確かめてください。",
+    work: "人の役に立つことや、経験を誰かに伝える場面で才能が活きます。あなたならではの視点を大切に。",
+    future: "過去の出来事を整理し、新しい流れを迎える準備を。手放すことで見えてくるものがありそうです。"
+  },
+  11: {
+    nature: "あなたは、直感や感受性が豊かな人。言葉にならない空気を感じ取ることがあります。感じたことを大切にしながら、現実とのバランスも忘れずに。",
+    love: "心のつながりを重視するタイプ。相手の気持ちを想像するだけでなく、言葉を交わして確かめることが大切です。",
+    work: "ひらめきや独自の感性が強み。思いついたことを具体的な形にする習慣が、才能を育てます。",
+    future: "直感が気になる方向へ、小さく一歩踏み出してみて。焦らず確かめながら進むことが鍵です。"
+  },
+  22: {
+    nature: "あなたは、大きな理想を現実に変えていく力を秘めた人。夢を描くだけで終わらせず、形にする粘り強さがあります。",
+    love: "深く安定した関係を築ける人。相手に理想を求めすぎず、今目の前にいる人と向き合ってください。",
+    work: "長期的な目標や大きな計画に向いています。一人で抱えず、信頼できる人と協力することが成功の鍵です。",
+    future: "大切にしてきた目標を見直す時期。小さな一歩を積み重ねることで、未来の景色が変わっていきます。"
+  },
+  33: {
+    nature: "あなたは、深い愛情と独自の感性を持つ人。人とは違う視点が、誰かの心を救うこともあります。自分らしさを否定しないで。",
+    love: "相手を包み込むような愛情を持つタイプ。尽くしすぎず、あなた自身も満たされる関係を選びましょう。",
+    work: "創造性や人を思いやる力が活きる場面で輝きます。自分にしかできない表現を大切にしてください。",
+    future: "自分の心が本当に望むことを見つめ直して。誰かの期待ではなく、自分の幸せも選んでよいのです。"
+  }
 };
-let selectedMessage=null;
-function reduceNumber(n){
- while(n>9 && n!==11 && n!==22 && n!==33){
-  n=String(n).split("").reduce((a,b)=>a+Number(b),0);
- }
- return n;
+
+function calculateNumber(dateString) {
+  const digits = dateString.replace(/-/g, "");
+  let total = digits
+    .split("")
+    .reduce((sum, digit) => sum + Number(digit), 0);
+
+  while (total > 9 && total !== 11 && total !== 22 && total !== 33) {
+    total = String(total)
+      .split("")
+      .reduce((sum, digit) => sum + Number(digit), 0);
+  }
+
+  return total;
 }
-document.getElementById("start").addEventListener("click",()=>{
- const value=document.getElementById("birth").value;
- if(!value){alert("生年月日を入力してください。");return;}
- const date=new Date(value+"T12:00:00");
- if(isNaN(date.getTime()) || date>new Date() || date.getFullYear()<1900){
-  alert("正しい生年月日を入力してください。");return;
- }
- const digits=value.replaceAll("-","");
- const sum=digits.split("").reduce((a,b)=>a+Number(b),0);
- const number=reduceNumber(sum);
- selectedMessage=messages[number]||messages[1];
- document.getElementById("entry").classList.add("hidden");
- document.getElementById("letter").classList.remove("hidden");
- window.scrollTo(0,0);
-});
-function openLetter(){
- if(!selectedMessage)return;
- document.getElementById("letter").classList.add("hidden");
- document.getElementById("reading").classList.remove("hidden");
- const birthNumber=String(document.getElementById("birth").value).replaceAll("-","").split("").reduce((a,b)=>a+Number(b),0);
- const number=reduceNumber(birthNumber);
- document.getElementById("number").textContent=number;
- document.getElementById("numberName").textContent=selectedMessage.name;
- const labels=[
- ["あなたの本質","essence"],
- ["恋愛運","love"],
- ["仕事運","work"],
- ["これからの運気","future"]
- ];
- document.getElementById("details").innerHTML=labels.map(([label,key])=>
- '<div class="result"><h3>'+label+'</h3><p>'+selectedMessage[key]+'</p></div>'
- ).join("");
- document.getElementById("closing").textContent=
- "ひとつ、覚えておいて。運命は、ただ待っているだけでは動かない。けれど、焦って答えを出す必要もない。今のあなたに必要なものは、もう心のどこかで気づいているはず。目をそらさず、自分の本音と向き合ってごらん。あなたの未来には、まだ見えていない扉がある。その扉の向こうを、もう少し深く視てみましょうか。";
- window.scrollTo(0,0);
+
+function receiveLetter() {
+  const birthday = document.getElementById("birthday").value;
+
+  if (!birthday) {
+    alert("生年月日を入力してください。");
+    return;
+  }
+
+  const selectedDate = new Date(birthday + "T00:00:00");
+  const today = new Date();
+  today.setHours(23, 59, 59, 999);
+
+  if (selectedDate > today) {
+    alert("未来の日付は入力できません。");
+    return;
+  }
+
+  const number = calculateNumber(birthday);
+  const reading = readings[number];
+
+  document.getElementById("number").textContent = number;
+  document.getElementById("nature").textContent = reading.nature;
+  document.getElementById("love").textContent = reading.love;
+  document.getElementById("work").textContent = reading.work;
+  document.getElementById("future").textContent = reading.future;
+
+  document.getElementById("inputArea").classList.add("hidden");
+  document.getElementById("envelopeArea").classList.remove("hidden");
+  document.getElementById("resultArea").classList.add("hidden");
+
+  document.getElementById("envelope").classList.remove("open");
+
+  window.scrollTo({
+    top: document.getElementById("envelopeArea").offsetTop - 20,
+    behavior: "smooth"
+  });
 }
-document.getElementById("open").addEventListener("click",openLetter);
-document.getElementById("openButton").addEventListener("click",openLetter);
+
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+
+  if (envelope.classList.contains("open")) {
+    return;
+  }
+
+  envelope.classList.add("open");
+
+  setTimeout(function() {
+    document.getElementById("resultArea").classList.remove("hidden");
+
+    document.getElementById("resultArea").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 800);
+}
 </script>
+
 </body>
 </html>
