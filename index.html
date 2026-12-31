@@ -3,266 +3,257 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171116">
-<title>もも屋敷｜秘密の鑑定書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d12">
+<title>もも屋敷｜あなたへの小さなお手紙</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- min-height:100vh;
- background:radial-gradient(ellipse at top,#49303a 0%,#211820 48%,#100d11 100%);
- color:#eee4d8;
+ margin:0;background:#160d12;color:#f8edda;
  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+ text-align:center;min-height:100vh;
 }
-.page{
- max-width:520px;
- margin:auto;
- padding:42px 22px 60px;
- text-align:center;
+main{max-width:520px;margin:auto;padding:35px 22px 55px}
+.brand{color:#d6ad68;letter-spacing:5px;font-size:13px}
+.line{width:55px;height:1px;background:#b89154;margin:22px auto}
+h1{font-size:25px;font-weight:normal;letter-spacing:3px;line-height:1.8}
+.lead{font-size:14px;line-height:2.2;color:#d9c8b4}
+.panel{
+ border:1px solid #947044;background:#21151c;
+ padding:27px 20px;margin-top:30px;
 }
-.brand{
- color:#c9a66c;
- letter-spacing:7px;
- font-size:14px;
- margin-bottom:12px;
-}
-.line{
- width:55px;
- height:1px;
- background:#b79560;
- margin:22px auto;
-}
-h1{
- font-size:27px;
- font-weight:normal;
- letter-spacing:5px;
- color:#e4c995;
- margin:28px 0 12px;
-}
-.intro{
- font-size:13px;
- line-height:2.2;
- color:#c9b9b0;
-}
-.envelope-area{
- margin:48px auto 28px;
- perspective:900px;
-}
-.envelope{
- position:relative;
- width:280px;
- height:185px;
- max-width:100%;
- margin:auto;
- background:linear-gradient(145deg,#783d4c,#421e2c);
- border:1px solid #b38b59;
- box-shadow:0 18px 45px #0009;
- cursor:pointer;
-}
-.envelope:before{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(32deg,transparent 49.5%,#9b6470 50%,transparent 50.5%),
- linear-gradient(-32deg,transparent 49.5%,#8c5664 50%,transparent 50.5%);
-}
-.flap{
- position:absolute;
- top:0;
- left:0;
- width:100%;
- height:100%;
- background:linear-gradient(145deg,#a66c75,#622f40);
- clip-path:polygon(0 0,100% 0,50% 58%);
- transform-origin:top;
- transition:transform 1s ease;
- z-index:3;
-}
-.seal{
- position:absolute;
- z-index:4;
- top:48%;
- left:50%;
- transform:translate(-50%,-50%);
- width:58px;
- height:58px;
- border-radius:50%;
- background:radial-gradient(circle,#d8b777,#8e6535 75%);
- color:#4a2630;
- border:2px solid #e7ca91;
- display:grid;
- place-items:center;
- font-size:25px;
- box-shadow:0 3px 12px #160b0d;
- transition:opacity .5s;
-}
-.envelope.open .flap{transform:rotateX(180deg)}
-.envelope.open .seal{opacity:0}
-.envelope.open{cursor:default}
-.tap{
- color:#d7b87e;
- font-size:13px;
- letter-spacing:2px;
- margin-top:20px;
+label{display:block;text-align:left;font-size:13px;color:#d6ad68;margin-bottom:9px}
+input{
+ width:100%;padding:14px 10px;background:#120b10;
+ border:1px solid #8b704e;color:#fff;font-size:17px;
+ border-radius:3px;margin-bottom:18px;
 }
 button{
- border:1px solid #b9955d;
- background:transparent;
- color:#e3c78e;
- padding:13px 28px;
- font-family:inherit;
- letter-spacing:2px;
- font-size:14px;
- cursor:pointer;
+ width:100%;padding:16px 10px;border:1px solid #d7b46f;
+ background:linear-gradient(120deg,#b28a4c,#e1c17f,#a47b40);
+ color:#20130d;font-size:15px;letter-spacing:2px;
+ font-family:inherit;margin-top:12px;cursor:pointer;
 }
-button:active{background:#553744}
-#letter{
- display:none;
- text-align:left;
- margin-top:35px;
- padding:28px 22px;
- background:linear-gradient(145deg,#f1e7d5,#d9c8ad);
- color:#382b2a;
- box-shadow:0 12px 40px #0008;
+button:disabled{opacity:.5}
+.hidden{display:none!important}
+.envelope{
+ margin:38px auto 20px;width:220px;height:145px;
+ position:relative;background:#6c2639;
+ border:1px solid #c49a5b;
+ box-shadow:0 8px 28px #0008;cursor:pointer;
 }
-#letter h2{
- text-align:center;
- font-size:20px;
- font-weight:normal;
- letter-spacing:3px;
- color:#76503e;
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:109px solid transparent;
+ border-right:109px solid transparent;
+ border-top:80px solid #9b5260;
 }
-#letter h3{
- font-size:16px;
- font-weight:normal;
- color:#805c43;
- border-bottom:1px solid #bda78c;
- padding-bottom:9px;
- margin-top:28px;
+.seal{
+ position:absolute;top:57px;left:87px;width:46px;height:46px;
+ border-radius:50%;background:#c6a05b;color:#4a1d25;
+ display:grid;place-items:center;font-size:23px;
+ border:2px solid #f0d79c;z-index:2;
 }
-#letter p{
- font-size:14px;
- line-height:2.2;
+.tap{font-size:13px;color:#d7b46f;line-height:2}
+.result{
+ text-align:left;border:1px solid #8f7049;
+ background:#21151c;padding:22px 19px;margin-top:18px;
 }
-.signature{
- text-align:right;
- color:#79583e;
- margin-top:28px;
-}
-.note{
- margin-top:30px;
- color:#a99a91;
- font-size:11px;
- line-height:2;
-}
-.footer{
- margin-top:45px;
- color:#a58a6a;
- font-size:11px;
- letter-spacing:3px;
-}
-@media(max-width:360px){
- .page{padding:32px 16px}
- h1{font-size:23px}
-}
+.result h3{font-size:16px;font-weight:normal;color:#d9b875;letter-spacing:2px}
+.result p{font-size:14px;line-height:2.1;color:#eee0d0}
+.number{font-size:58px;color:#d8b36c;margin:8px}
+.cta{border:1px solid #b8955e;padding:24px 17px;margin-top:30px}
+.small{font-size:11px;color:#b9a99a;line-height:1.9}
+a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
-<main class="page">
- <div class="brand">MOMO YASHIKI</div>
- <div class="line"></div>
- <h1>秘密の鑑定書</h1>
- <p class="intro">
- あなたのために用意された<br>
- ももからの特別な手紙です。<br>
- 心を落ち着けて、お開きください。
- </p>
+<main>
+<div class="brand">MOMOYASHIKI</div>
+<div class="line"></div>
 
- <div class="envelope-area">
-  <div class="envelope" id="envelope"
-       role="button" tabindex="0"
-       aria-label="封筒を開く">
-   <div class="flap"></div>
-   <div class="seal">M</div>
-  </div>
-  <div class="tap" id="tapText">封筒をタップして開く</div>
- </div>
+<section id="entry">
+<h1>あなたの生まれた日が<br>教えてくれること</h1>
+<p class="lead">少しだけ、心の声に耳を傾けてみませんか。<br>生年月日から、あなたへのメッセージをお届けします。</p>
+<div class="panel">
+<label for="birth">あなたの生年月日</label>
+<input id="birth" type="date" min="1900-01-01">
+<button id="start">手紙を受け取る</button>
+<p class="small">入力した生年月日は、このページ内での占いにのみ使用します。保存・送信はしません。</p>
+</div>
+</section>
 
- <button id="openButton" onclick="openLetter()">
- 手紙を開く
- </button>
+<section id="letter" class="hidden">
+<h1>あなたへの手紙が<br>届いています</h1>
+<p class="lead">封筒を開いて、あなたへのメッセージを受け取ってください。</p>
+<div class="envelope" id="open">
+<div class="seal">M</div>
+</div>
+<p class="tap">封筒をタップして開いてください</p>
+<button id="openButton">手紙を開く</button>
+</section>
 
- <section id="letter">
-  <h2>あなたへの鑑定結果</h2>
-  <p>大切なあなたへ</p>
-  <p>
-   鑑定を受けてくれて、ありがとう。<br>
-   ここからは、ももがあなたの心に寄り添いながら、
-   一緒に読み解いていくね。
-  </p>
+<section id="reading" class="hidden">
+<h1>あなたへのメッセージ</h1>
+<p class="lead">生年月日から導いた、あなたの数秘メッセージです。</p>
+<div class="result">
+<div style="text-align:center">
+<p class="small">あなたのライフパスナンバー</p>
+<div class="number" id="number"></div>
+<p id="numberName" style="color:#d8b36c"></p>
+</div>
+</div>
+<div id="details"></div>
+<div class="result">
+<h3>ももから、あなたへ</h3>
+<p id="closing"></p>
+</div>
+<div class="cta">
+<h3 style="color:#d8b875;font-weight:normal">もう少し深く知りたいあなたへ</h3>
+<p class="lead">心の奥にある想いや、これからの道を<br>ももと一緒に見つめてみませんか。</p>
+<a href="https://momoyashiki.stores.jp" target="_blank" rel="noopener">
+<button>もも屋敷の個別鑑定はこちら</button>
+</a>
+</div>
+<p class="small" style="margin-top:25px">※こちらは生年月日をもとにした無料の簡易占いです。<br>個別鑑定とは異なります。</p>
+</section>
 
-  <h3>一、今のあなたへのメッセージ</h3>
-  <p>
-   あなたは今、自分の気持ちと向き合う大切な時期に
-   いるのかもしれないね。焦らず、自分の心の声を
-   丁寧に聞いてあげてください。
-  </p>
-
-  <h3>二、タロットからのメッセージ</h3>
-  <p>
-   ここにタロットカードの結果と、カードから読み取った
-   メッセージを記載します。
-  </p>
-
-  <h3>三、ももから最後の言葉</h3>
-  <p>
-   誰かの気持ちを大切にするのと同じくらい、
-   自分自身の気持ちも大切にしてね。
-   あなたの歩む道を、ももは応援しています。
-  </p>
-
-  <div class="signature">もも屋敷　もも</div>
- </section>
-
- <p class="note">
- ※こちらは表示確認用のサンプルです。<br>
- 実際のお客様の鑑定結果ではありません。
- </p>
-
- <div class="footer">MOMO YASHIKI</div>
+<div class="line"></div>
+<div class="brand">もも屋敷</div>
 </main>
 
 <script>
-function openLetter(){
- const envelope=document.getElementById("envelope");
- const letter=document.getElementById("letter");
- const button=document.getElementById("openButton");
- const tap=document.getElementById("tapText");
-
- envelope.classList.add("open");
- tap.textContent="あなたへの手紙";
- button.style.display="none";
-
- setTimeout(()=>{
-  letter.style.display="block";
-  letter.scrollIntoView({
-   behavior:"smooth",
-   block:"start"
-  });
- },700);
+const messages = {
+1:{
+ name:"自分の道を切り開く人",
+ essence:"あなたは、自分の意志で道を切り開く力を持つ人。人に合わせるより、自分で決めたときに本来の力が輝きます。ただし、何でも一人で背負わなくていいのです。",
+ love:"恋愛では、相手に遠慮しすぎないこと。自分の気持ちを言葉にすることで、関係が動き始めます。",
+ work:"新しいことに挑戦する力があります。誰かの正解を追うより、自分なりの目標を持つことが鍵です。",
+ future:"今は、小さくても自分で決めることが大切。迷いながらでも一歩踏み出すことで、景色が変わっていきます。"
+},
+2:{
+ name:"人の心に寄り添う人",
+ essence:"あなたは、人の気持ちの変化に気づける繊細さを持っています。優しさは大きな魅力ですが、自分の心を後回しにしすぎないで。",
+ love:"相手を思いやるあまり、本音を飲み込んでいませんか。あなたの望みも大切にしていいのです。",
+ work:"協力や調整の場面で力を発揮します。焦らず信頼を積み重ねることが、次の扉につながります。",
+ future:"誰かの期待に応えることだけが答えではありません。自分が安心できる場所を選んでください。"
+},
+3:{
+ name:"喜びを広げる人",
+ essence:"あなたには、場の空気を明るくし、思いを表現する力があります。楽しむことを忘れずに。ただし、心の寂しさまで笑顔で隠さないで。",
+ love:"素直な言葉が恋愛運を動かします。駆け引きより、あなたらしい表現を大切に。",
+ work:"発想力や伝える力が強みです。思いつきを形にするために、ひとつずつ仕上げましょう。",
+ future:"心が弾む方向にヒントがあります。気になることを後回しにせず、小さく始めてみて。"
+},
+4:{
+ name:"信頼を積み重ねる人",
+ essence:"あなたは、地道な努力を続けられる人。目立たなくても、積み重ねたものは確かな力になります。自分に厳しくなりすぎないことも忘れずに。",
+ love:"安心できる関係を大切にするあなた。相手に求めるだけでなく、望んでいることを丁寧に伝えて。",
+ work:"計画性と責任感が強みです。急いで結果を求めず、土台を整えることが成果につながります。",
+ future:"今は基礎を見直すとき。焦って大きく変えるより、不要なものをひとつ手放してみましょう。"
+},
+5:{
+ name:"変化を味方にする人",
+ essence:"あなたは、新しい世界に触れることで可能性が広がる人。自由を求める心を大切にしながら、続ける力も育てていきましょう。",
+ love:"新鮮さや会話が関係を育てます。相手に合わせすぎず、心地よい距離を探して。",
+ work:"変化への対応力が魅力です。興味を持ったことを学び、経験に変えると道が開けます。",
+ future:"変化を怖がる必要はありません。ただし、勢いだけで決めず、自分が本当に望む方向を見極めて。"
+},
+6:{
+ name:"愛と調和を育てる人",
+ essence:"あなたは、大切な人を守りたいという思いが強い人。誰かを支える力がある一方で、自分自身も大切にされるべき存在です。",
+ love:"尽くすことだけが愛ではありません。あなたも安心して甘えられる関係を選んでください。",
+ work:"人を支える仕事や、丁寧さが求められる場面で力を発揮します。抱え込みすぎには注意を。",
+ future:"まず自分の心を満たすこと。あなたが無理をしない選択も、周りを大切にすることにつながります。"
+},
+7:{
+ name:"真実を見つめる探究者",
+ essence:"あなたは、物事の奥にある意味を知りたい人。ひとりで考える時間が、あなたの感性を深めます。考えすぎて動けなくならないように。",
+ love:"表面的な言葉より、心の通い合いを求めるあなた。相手を試すのではなく、気持ちを伝えてみて。",
+ work:"専門性を磨くことが強みになります。自分の知識や経験を信じて、一歩ずつ形にしましょう。",
+ future:"答えを急がなくて大丈夫。ただ、心の中だけで結論を出さず、現実の一歩を踏み出して。"
+},
+8:{
+ name:"現実を動かす力を持つ人",
+ essence:"あなたは、目標に向かって物事を動かす力を持っています。成果を求める気持ちと同じくらい、自分の心の豊かさも大切に。",
+ love:"強さの裏にある弱さも見せていいのです。対等に向き合える相手との関係を育てて。",
+ work:"責任ある役割や目標達成の場面で力を発揮します。結果だけでなく、過程も評価してください。",
+ future:"欲しい未来を具体的に描いてみましょう。何を選び、何を手放すのか。その決断が流れを変えます。"
+},
+9:{
+ name:"大きな優しさを持つ人",
+ essence:"あなたは、人の痛みを想像できる広い心を持つ人。過去の出来事を抱え続けず、終わったものには区切りをつけることも必要です。",
+ love:"相手を救おうとしすぎないで。お互いが自分らしくいられる関係を選びましょう。",
+ work:"人の役に立つことに喜びを感じる人です。自分の力を安く扱わず、努力に見合う評価も求めてください。",
+ future:"手放すことで、新しいものが入る余白が生まれます。過去ではなく、これからの自分を見つめて。"
+},
+11:{
+ name:"直感とひらめきを持つ人",
+ essence:"あなたは、言葉にならない空気や小さな変化を感じ取りやすい人。感じたことを大切にしながら、事実と想像を分けて考える冷静さも持って。",
+ love:"相手の気持ちを想像だけで決めつけないこと。素直な対話が、本当のつながりを育てます。",
+ work:"ひらめきや独自の視点が強みです。思いつきを具体的な計画に落とし込むと力になります。",
+ future:"心が反応するものに目を向けて。ただし、不安に急かされず、落ち着いて選んでください。"
+},
+22:{
+ name:"大きな夢を形にする人",
+ essence:"あなたは、大きな理想を現実に近づける力を秘めています。責任を背負いすぎず、できることから形にしていきましょう。",
+ love:"理想を求めるだけでなく、日々の小さな思いやりを大切に。二人で築ける関係があなたを支えます。",
+ work:"構想を形にする力があります。大きな目標を小さな工程に分けることで、着実に進めます。",
+ future:"未来を一度に変えようとしなくていいのです。今日できる一歩が、やがて大きな道になります。"
+},
+33:{
+ name:"深い愛を広げる人",
+ essence:"あなたは、人を受け入れる大きな心を持つ人。誰かのために頑張りすぎて、自分を置き去りにしないように。",
+ love:"無理をして愛されようとしなくて大丈夫。あなた自身が満たされる関係を選んでください。",
+ work:"人を励ましたり、支えたりすることが強みです。自分の限界を知ることも、長く力を発揮する秘訣です。",
+ future:"優しさを向ける先に、自分自身も加えてください。あなたの人生を生きるのは、あなたです。"
 }
-
-document.getElementById("envelope")
- .addEventListener("click",openLetter);
-
-document.getElementById("envelope")
- .addEventListener("keydown",function(e){
-  if(e.key==="Enter"||e.key===" "){
-   e.preventDefault();
-   openLetter();
-  }
- });
+};
+let selectedMessage=null;
+function reduceNumber(n){
+ while(n>9 && n!==11 && n!==22 && n!==33){
+  n=String(n).split("").reduce((a,b)=>a+Number(b),0);
+ }
+ return n;
+}
+document.getElementById("start").addEventListener("click",()=>{
+ const value=document.getElementById("birth").value;
+ if(!value){alert("生年月日を入力してください。");return;}
+ const date=new Date(value+"T12:00:00");
+ if(isNaN(date.getTime()) || date>new Date() || date.getFullYear()<1900){
+  alert("正しい生年月日を入力してください。");return;
+ }
+ const digits=value.replaceAll("-","");
+ const sum=digits.split("").reduce((a,b)=>a+Number(b),0);
+ const number=reduceNumber(sum);
+ selectedMessage=messages[number]||messages[1];
+ document.getElementById("entry").classList.add("hidden");
+ document.getElementById("letter").classList.remove("hidden");
+ window.scrollTo(0,0);
+});
+function openLetter(){
+ if(!selectedMessage)return;
+ document.getElementById("letter").classList.add("hidden");
+ document.getElementById("reading").classList.remove("hidden");
+ const birthNumber=String(document.getElementById("birth").value).replaceAll("-","").split("").reduce((a,b)=>a+Number(b),0);
+ const number=reduceNumber(birthNumber);
+ document.getElementById("number").textContent=number;
+ document.getElementById("numberName").textContent=selectedMessage.name;
+ const labels=[
+ ["あなたの本質","essence"],
+ ["恋愛運","love"],
+ ["仕事運","work"],
+ ["これからの運気","future"]
+ ];
+ document.getElementById("details").innerHTML=labels.map(([label,key])=>
+ '<div class="result"><h3>'+label+'</h3><p>'+selectedMessage[key]+'</p></div>'
+ ).join("");
+ document.getElementById("closing").textContent=
+ "ひとつ、覚えておいて。運命は、ただ待っているだけでは動かない。けれど、焦って答えを出す必要もない。今のあなたに必要なものは、もう心のどこかで気づいているはず。目をそらさず、自分の本音と向き合ってごらん。あなたの未来には、まだ見えていない扉がある。その扉の向こうを、もう少し深く視てみましょうか。";
+ window.scrollTo(0,0);
+}
+document.getElementById("open").addEventListener("click",openLetter);
+document.getElementById("openButton").addEventListener("click",openLetter);
 </script>
 </body>
 </html>
